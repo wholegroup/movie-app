@@ -23,7 +23,7 @@
     "@auth0/nextjs-auth0": "4.33.0",
     "@mdi/js": "7.4.47",
     "@mdi/react": "1.6.1",
-    "@serwist/next": "9.5.12",
+    "@serwist/next": "9.6.0",
     "cron-parser": "5.10.7",
     "dexie": "4.4.7",
     "mobx": "7.1.8",
@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
-    "@next/bundle-analyzer": "16.3.6",
+    "@next/bundle-analyzer": "16.4.6",
     "@storybook/addon-links": "10.6.9",
     "@storybook/nextjs": "10.6.9",
     "@storybook/react": "10.6.9",
