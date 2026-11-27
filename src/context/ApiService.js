@@ -1,3 +1,5 @@
+import { HttpError } from '@/HttpError.js'
+
 const imageEndpoint = process.env.NEXT_PUBLIC_MOVIE_APP_IMG_HOST || 'https://img.annualmovies.com'
 
 class ApiService {
@@ -130,6 +132,7 @@ class ApiService {
    * Refreshes push notifications by endpoint.
    * @param {string} endpoint
    * @returns {Promise<void>}
+   * @throws {HttpError}
    */
   async pushRefresh (endpoint) {
     const response = await this.apiFetch('/api/push/refresh', {
@@ -138,7 +141,7 @@ class ApiService {
     })
 
     if (!response.ok) {
-      throw new Error(response.statusText)
+      throw new HttpError(response.statusText, response.status)
     }
   }
 
