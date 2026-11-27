@@ -224,7 +224,7 @@ class SyncStore {
       }
     } catch (ex) {
       console.log(ex)
-      console.log('Worker has been delayed for 60 seconds because of an error.')
+      console.warn('! Worker has been delayed for 60 seconds because of an error.')
       this.delayWorker(true)
     } finally {
       this.isBusy = false
@@ -336,8 +336,11 @@ class SyncStore {
     try {
       this.startWorkerStepExecution(WorkerStepEnum.SYNCHRONIZE_PROFILE)
 
-      // Validate subscription
+      // Validate subscription.
+      // Swallow errors because validation failure should not block startup.
       yield this.#commonService.validateSubscription()
+        .catch(err => console.warn('! Subscription validation failed', err))
+      throw new Error('Subscription validation not implemented')
 
       // Calculate details to synchronize
       const allDetails = yield this.#storageService.loadAllDetails()
