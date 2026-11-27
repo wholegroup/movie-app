@@ -263,8 +263,11 @@ class CommonService {
       try {
         await this.refreshSubscription(pushEndpoint)
       } catch (err) {
+        console.warn('Failed to refresh subscription', err)
+
         // resubscribe when not found on server
         if (err instanceof HttpError && err.status === 404) {
+          console.log('Trying to resubscribe')
           await this.subscribeNews(pushSubscription)
           return
         }
