@@ -1,4 +1,5 @@
 import { SETTINGS_NAMES } from '@/context/StorageService.js'
+import { HttpError } from '@/HttpError.js'
 
 class CommonService {
   /** @type {StorageService} */
@@ -259,7 +260,17 @@ class CommonService {
     // Nothing to update, just refresh
     const currentHash = await this.pushHash(pushSubscription)
     if (pushSubscription.endpoint === pushEndpoint && currentHash === pushHash) {
-      await this.refreshSubscription(pushEndpoint)
+      try {
+        await this.refreshSubscription(pushEndpoint)
+      } catch (err) {
+        // resubscribe when not found on server
+        if (err instanceof HttpError && err.status === 404) {
+          await this.subscribeNews(pushSubscription)
+          return
+        }
+
+        throw err
+      }
       return
     }
 
