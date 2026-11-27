@@ -340,7 +340,6 @@ class SyncStore {
       // Swallow errors because validation failure should not block startup.
       yield this.#commonService.validateSubscription()
         .catch(err => console.warn('! Subscription validation failed', err))
-      throw new Error('Subscription validation not implemented')
 
       // Calculate details to synchronize
       const allDetails = yield this.#storageService.loadAllDetails()
