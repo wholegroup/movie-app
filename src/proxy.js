@@ -9,6 +9,9 @@ export async function proxy (request) {
 
   const clientIp = request.headers?.get('x-real-ip') || request.headers?.get('x-forwarded-for')
   console.log(`${clientIp ?? '???'} [${new Date().toISOString()}] ${request.method} ${request.nextUrl.pathname ?? '???'} ${response.status}`)
+  // N.B. response.status reflects only the proxy/middleware stage (usually 200 or a redirect),
+  // as final page status codes (e.g., 404) are determined later during rendering.
+  // see nginx/apache logs
   return response
 }
 

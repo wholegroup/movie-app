@@ -20,10 +20,14 @@ export default function MoviePage ({ ...pageProps }) {
 
 // noinspection JSUnusedGlobalSymbols
 /**
- * @param {{query: import('querystring').ParsedUrlQuery, res: import('http').ServerResponse}} params
+ * @param {{
+ *   query: import('querystring').ParsedUrlQuery,
+ *   req: import('http').IncomingMessage,
+ *   res: import('http').ServerResponse
+ * }} params
  * @returns {Promise<object>}
  */
-export const getServerSideProps = async function ({ query, res }) {
+export const getServerSideProps = async function ({ query, req, res }) {
   const slug = (/** @type {string[]} */ (query.slug)).join('/')
   const syncService = new SyncBackendService(process.env.MOVIE_APP_MOVIES_DB)
   try {
@@ -31,6 +35,8 @@ export const getServerSideProps = async function ({ query, res }) {
 
     const movie = await syncService.findMovieBySlug(slug)
     if (!movie) {
+      const clientIp = req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '???'
+      console.warn(`${clientIp} [${new Date().toISOString()}] 404 Not Found: /${slug}`)
       res.statusCode = 404
       return {
         props: {
