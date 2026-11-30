@@ -8,6 +8,7 @@ class ApiService {
    * @param {string} resource
    * @param {object} options
    * @returns {Promise<Response>}
+   * @throws {HttpError}
    */
   async apiFetch (resource, options = {}) {
     const apiHost = ''
@@ -45,10 +46,8 @@ class ApiService {
       } catch {
         errorMessage = response.statusText
       }
-      const e = new Error(`[${response.status}] ${errorMessage}`)
-      const eWithCode = /** @type {any} */ (e)
-      eWithCode.code = response.status
-      throw e
+
+      throw new HttpError(`[${response.status}] ${errorMessage}`, response.status)
     }
 
     return response
@@ -88,11 +87,11 @@ class ApiService {
         })
       })
       return await response.json()
-    } catch (e) {
-      if (e.code === 401) {
+    } catch (ex) {
+      if (ex instanceof HttpError && ex.status === 401) {
         return null
       }
-      throw e
+      throw ex
     }
   }
 
@@ -102,14 +101,10 @@ class ApiService {
    * @returns {Promise<void>}
    */
   async pushSubscribe (subscription) {
-    const response = await this.apiFetch('/api/push/subscribe', {
+    await this.apiFetch('/api/push/subscribe', {
       method: 'POST',
       body: JSON.stringify(subscription)
     })
-
-    if (!response.ok) {
-      throw new Error(response.statusText)
-    }
   }
 
   /**
@@ -118,14 +113,10 @@ class ApiService {
    * @returns {Promise<void>}
    */
   async pushUnsubscribe (endpoint) {
-    const response = await this.apiFetch('/api/push/unsubscribe', {
+    await this.apiFetch('/api/push/unsubscribe', {
       method: 'POST',
       body: JSON.stringify(endpoint)
     })
-
-    if (!response.ok) {
-      throw new Error(response.statusText)
-    }
   }
 
   /**
@@ -135,14 +126,10 @@ class ApiService {
    * @throws {HttpError}
    */
   async pushRefresh (endpoint) {
-    const response = await this.apiFetch('/api/push/refresh', {
+    await this.apiFetch('/api/push/refresh', {
       method: 'POST',
       body: JSON.stringify(endpoint)
     })
-
-    if (!response.ok) {
-      throw new HttpError(response.statusText, response.status)
-    }
   }
 
   /**
