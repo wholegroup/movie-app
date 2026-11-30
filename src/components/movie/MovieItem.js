@@ -11,6 +11,7 @@ import styles from './MovieItem.module.css'
 
 function MovieItem () {
   const { movieStore, commonStore, notificationStore, syncStore } = useContext(movieContext)
+  const { commonService } = useContext(movieContext)
   if (!movieStore?.movie) {
     return null
   }
@@ -160,11 +161,7 @@ function MovieItem () {
           <div className={styles.description}>{movie.description}</div>
           <div className={styles.approved}>
             Approved on{' '}
-            {new Intl.DateTimeFormat('en-US', {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric',
-            }).format(new Date(votes.updatedAt))}
+            {commonService.formatDate(votes.updatedAt)}
           </div>
         </div>
       </div>

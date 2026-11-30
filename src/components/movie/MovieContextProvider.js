@@ -4,7 +4,7 @@ import MovieStore from './MovieStore.js'
 import globalContext from '../../context/globalContext.js'
 
 function MovieContextProvider ({ children, ...pageProps }) {
-  const { storageService } = useContext(globalContext)
+  const { storageService, commonService } = useContext(globalContext)
   const { commonStore, syncStore, notificationStore } = useContext(globalContext)
 
   let contextValue
@@ -13,12 +13,14 @@ function MovieContextProvider ({ children, ...pageProps }) {
       movieStore: new MovieStore(storageService),
       commonStore,
       syncStore,
-      notificationStore
+      notificationStore,
+      commonService
     }
   } else {
     contextValue = {
       movieStore: new MovieStore(null),
-      commonStore
+      commonStore,
+      commonService
     }
   }
 

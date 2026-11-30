@@ -1,6 +1,12 @@
 import { SETTINGS_NAMES } from '@/context/StorageService.js'
 import { HttpError } from '@/HttpError.js'
 
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric'
+})
+
 class CommonService {
   /** @type {StorageService} */
   #storageService
@@ -279,6 +285,19 @@ class CommonService {
 
     // Subscribe or update current subscription.
     await this.subscribeNews(pushSubscription)
+  }
+
+  /**
+   * Formats date.
+   * @param {string|number|Date|null|undefined} date
+   * @returns {string}
+   */
+  formatDate (date) {
+    if (!date) {
+      return '—'
+    }
+
+    return dateFormatter.format(new Date(date))
   }
 }
 
