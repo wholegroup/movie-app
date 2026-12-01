@@ -5,13 +5,13 @@ import PhotoSwipe from 'photoswipe'
 import 'photoswipe/dist/photoswipe.css'
 import { mdiThumbDown, mdiThumbUp, mdiMagnifyPlus } from '@mdi/js'
 import { Icon } from '@mdi/react'
+import ApiService from '@/context/ApiService.js'
+import { formatDate } from '@/utils/date.js'
 import movieContext from './movieContext.js'
-import ApiService from '../../context/ApiService.js'
 import styles from './MovieItem.module.css'
 
 function MovieItem () {
   const { movieStore, commonStore, notificationStore, syncStore } = useContext(movieContext)
-  const { commonService } = useContext(movieContext)
   if (!movieStore?.movie) {
     return null
   }
@@ -160,8 +160,7 @@ function MovieItem () {
           )}
           <div className={styles.description}>{movie.description}</div>
           <div className={styles.approved}>
-            Approved on{' '}
-            {commonService.formatDate(votes.updatedAt)}
+            Approved on{' '}{formatDate(votes.updatedAt)}
           </div>
         </div>
       </div>

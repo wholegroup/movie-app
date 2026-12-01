@@ -1,13 +1,14 @@
 import { useContext, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import globalContext from '../../context/globalContext.js'
+import globalContext from '@/context/globalContext.js'
+import { formatDate } from '@/utils/date.js'
 import styles from './ProfileCardAdminInfo.module.css'
 
 /**
  * Additional info on the profile page
  */
 function ProfileCardAdminInfo () {
-  const { commonStore, storageService, commonService } = useContext(globalContext)
+  const { commonStore, storageService } = useContext(globalContext)
   const [adminInfo, setAdminInfo] = useState({
     lastCreatedAt: null,
     lastUpdatedAt: null
@@ -35,9 +36,9 @@ function ProfileCardAdminInfo () {
   return (
     <div className={styles.panel}>
       <div>Data refreshed
-        at <b>{commonService.formatDate(adminInfo.lastUpdatedAt)}</b></div>
+        at <b>{formatDate(adminInfo.lastUpdatedAt)}</b></div>
       <div>The last movie has been added
-        at <b>{commonService.formatDate(adminInfo.lastCreatedAt)}</b></div>
+        at <b>{formatDate(adminInfo.lastCreatedAt)}</b></div>
     </div>
   )
 }
